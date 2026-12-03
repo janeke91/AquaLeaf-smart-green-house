@@ -1,0 +1,22 @@
+tools/serviceAccountKey.json
+tools/node_modules/
+# AquaLeaf: secrets and generated config (never commit)
+tools/serviceAccountKey.json
+tools/node_modules/
+lib/firebase_options.dart
+android/app/google-services.json
+firebase.json
+.firebaserc
+
+# Flutter / Android / IDE
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+.idea/
+*.iml
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore

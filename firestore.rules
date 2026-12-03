@@ -1,0 +1,18 @@
+rules_version = '2';
+// Production rules (use from Week 4, when login works).
+// Week 3 uses Firestore "test mode" instead; do not deploy this file yet.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /greenhouses/{gh} {
+      allow read, write: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      match /{sub=**} {
+        allow read, write: if request.auth != null
+          && get(/databases/$(database)/documents/greenhouses/$(gh)).data.ownerUid == request.auth.uid;
+      }
+    }
+  }
+}
