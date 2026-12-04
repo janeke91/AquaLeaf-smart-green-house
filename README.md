@@ -80,4 +80,4 @@ Photos in the app are from Unsplash/Pexels (free licence).
 
 ## Status
 
-Week 3: app skeleton with live Firebase data - done on web; Android build and tests in progress.
+Week 3: app skeleton with live Firebase data - tested on web; app works also on android, live data will be tested soon.
