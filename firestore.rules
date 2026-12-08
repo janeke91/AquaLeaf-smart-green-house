@@ -1,6 +1,7 @@
 rules_version = '2';
-// Production rules (use from Week 4, when login works).
-// Week 3 uses Firestore "test mode" instead; do not deploy this file yet.
+// Production rules: a signed-in user can read and write only their own
+// profile (users/{uid}) and the greenhouse where ownerUid == their uid.
+// The seed and simulator scripts use the Admin SDK, which ignores these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {

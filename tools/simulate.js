@@ -25,6 +25,17 @@ async function tick() {
     energyKwh: r(0.45 + (h < 7 || h > 20 ? 0.25 : 0) + Math.random() * 0.2, 2),
   };
   await col.doc("live_" + t.getTime()).set(row);
+  // live current readings: the Home screen updates by itself
+  await col.parent.collection("state").doc("current").set({
+    airTemp: row.airTemp,
+    airHumidity: row.airHumidity,
+    soilMoisture: row.soilMoisture,
+    lightLux: Math.round(520 + 60 * Math.sin(t.getTime() / 60000) + Math.random() * 30),
+    poolPh: row.poolPh,
+    poolChlorine: r(1.2 + (Math.random() - 0.5) * 0.2, 2),
+    poolWaterTemp: r(27 + (Math.random() - 0.5) * 0.6),
+    updatedAt: Timestamp.fromDate(t),
+  }, { merge: true });
   console.log(t.toLocaleTimeString(), "+", row.waterUsedL, "L", row.energyKwh, "kWh");
 }
 tick();

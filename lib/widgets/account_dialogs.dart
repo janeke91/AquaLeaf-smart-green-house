@@ -9,14 +9,15 @@ import 'common.dart';
 void showProfile(BuildContext context) {
   showModalBottomSheet(
     context: context,
+    isScrollControlled: true,
     backgroundColor: kCard,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => ValueListenableBuilder<bool>(
       valueListenable: isRu,
       builder: (_, __, ___) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+        padding: EdgeInsets.fromLTRB(24, 16, 24, 28 + MediaQuery.of(ctx).viewPadding.bottom),
+        child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(
               width: 40,
               height: 4,
@@ -31,10 +32,10 @@ void showProfile(BuildContext context) {
             child: const Icon(Icons.person_outline, size: 36),
           ),
           const SizedBox(height: 12),
-          const Text('Aigerim',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          Text(_who(),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
-          const Text('aigerim@aqualeaf.test', style: TextStyle(color: kMuted)),
+          Text(_email(), style: const TextStyle(color: kMuted)),
           const SizedBox(height: 18),
           _row(tr('Теплица', 'Greenhouse'),
               tr('Атырау, Теплица №1', 'Atyrau, Greenhouse #1')),
@@ -70,7 +71,7 @@ void showProfile(BuildContext context) {
                       color: kDanger, fontWeight: FontWeight.w700)),
             ),
           ),
-        ]),
+        ])),
       ),
     ),
   );
@@ -196,4 +197,11 @@ void showAssistant(BuildContext context) {
       ]),
     ),
   );
+}
+
+
+String _email() => FirebaseAuth.instance.currentUser?.email ?? '';
+String _who() {
+  final n = _email().split('@').first;
+  return n.isEmpty ? '—' : n[0].toUpperCase() + n.substring(1);
 }

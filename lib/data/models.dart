@@ -33,7 +33,7 @@ class Readings {
         poolPh: _d(m['poolPh']),
         poolChlorine: _d(m['poolChlorine']),
         poolWaterTemp: _d(m['poolWaterTemp']),
-        updatedAt: _t(m['updatedAt']),
+        updatedAt: DateTime.now(), // when the app received these values
       );
 }
 

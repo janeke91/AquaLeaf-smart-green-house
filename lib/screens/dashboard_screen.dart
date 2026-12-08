@@ -119,8 +119,15 @@ class DashboardScreen extends StatelessWidget {
             SizedBox(width: 10),
             Text(tr('Переменная облачность', 'Partly cloudy'),
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-            Text(tr(' · Пн, 24 дек · 7:30', ' · Mon, Dec 24 · 7:30'),
-                style: TextStyle(color: kMuted, fontSize: 15)),
+            Flexible(
+              child: Text(
+                  tr(' · обновлено ${hm(r.updatedAt ?? DateTime.now())}:${two((r.updatedAt ?? DateTime.now()).second)}',
+                      ' · updated ${hm(r.updatedAt ?? DateTime.now())}:${two((r.updatedAt ?? DateTime.now()).second)}',
+                      ' · жаңартылды ${hm(r.updatedAt ?? DateTime.now())}:${two((r.updatedAt ?? DateTime.now()).second)}'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: kMuted, fontSize: 15)),
+            ),
           ]),
         ),
         Row(children: [

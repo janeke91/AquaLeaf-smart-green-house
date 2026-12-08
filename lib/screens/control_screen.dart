@@ -64,7 +64,7 @@ class ControlScreen extends StatelessWidget {
                           sub: tr('Полив каждые 3 часа', 'Watering every 3 hours'),
                           toggleLabel: tr('Авто', 'Auto'),
                           on: irr?.isOn ?? false,
-                          onChanged: irr == null ? null : (v) => repo.setDevice('irrigation', v),
+                          onChanged: irr == null ? null : (v) => switchDevice('irrigation', v),
                         ),
                       ),
                       SizedBox(width: 12),
@@ -77,7 +77,7 @@ class ControlScreen extends StatelessWidget {
                           sub: tr('Статус: стабильно', 'Status: stable'),
                           toggleLabel: tr('Вентиляция', 'Ventilation'),
                           on: vent?.isOn ?? false,
-                          onChanged: vent == null ? null : (v) => repo.setDevice('ventilation', v),
+                          onChanged: vent == null ? null : (v) => switchDevice('ventilation', v),
                         ),
                       ),
                     ]),
@@ -112,7 +112,7 @@ class ControlScreen extends StatelessWidget {
                         ),
                         LimeSwitch(
                           value: heat?.isOn ?? false,
-                          onChanged: heat == null ? null : (v) => repo.setDevice('heating', v),
+                          onChanged: heat == null ? null : (v) => switchDevice('heating', v),
                         ),
                       ]),
                     ),
@@ -200,7 +200,7 @@ class ControlScreen extends StatelessWidget {
           ),
           LimeSwitch(
             value: d?.isOn ?? false,
-            onChanged: d == null ? null : (v) => repo.setDevice(id, v),
+            onChanged: d == null ? null : (v) => switchDevice(id, v),
           ),
         ]),
       );

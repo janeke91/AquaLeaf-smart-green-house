@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
+import '../data/device_repository.dart';
 import '../theme/app_theme.dart';
 
 String two(int n) => n.toString().padLeft(2, '0');
@@ -617,3 +619,55 @@ class GlowCard extends StatelessWidget {
 
 /// Zone shown on the Control screen: 0 greenhouse, 1 pool, 2 seedlings.
 final ValueNotifier<int> controlZone = ValueNotifier<int>(0);
+
+
+final GlobalKey<ScaffoldMessengerState> messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+String _deviceName(String id) {
+  switch (id) {
+    case 'irrigation':
+      return tr('Полив', 'Irrigation', 'Суару');
+    case 'ventilation':
+      return tr('Вентиляция', 'Ventilation', 'Желдету');
+    case 'heating':
+      return tr('Обогрев', 'Heating', 'Жылыту');
+    case 'poolHeater':
+      return tr('Нагрев бассейна', 'Pool heater', 'Бассейн жылытқышы');
+    case 'seedIrrigation':
+      return tr('Полив рассады', 'Seedling irrigation', 'Көшет суару');
+    case 'seedHeating':
+      return tr('Обогрев рассады', 'Seedling heating', 'Көшет жылыту');
+    default:
+      return id;
+  }
+}
+
+void _say(String m, {bool error = false}) {
+  final st = messengerKey.currentState;
+  if (st == null) return;
+  st
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(m, style: TextStyle(fontWeight: FontWeight.w600)),
+      backgroundColor: error ? kDangerBg : kOkBg,
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.fromLTRB(20, 0, 20, 96),
+      duration: Duration(seconds: 2),
+    ));
+}
+
+/// M3: writes the new device state to Firestore (must finish within 5 s) and
+/// shows a confirmation. The switch itself follows the database.
+Future<void> switchDevice(String id, bool on) async {
+  final name = _deviceName(id);
+  try {
+    await DeviceRepository().setDevice(id, on).timeout(Duration(seconds: 5));
+    _say('$name: ${on ? tr('включено', 'on', 'қосылды') : tr('выключено', 'off', 'өшірілді')}');
+  } on TimeoutException {
+    _say(tr('$name: нет подтверждения от сервера, изменение сохранится при появлении сети',
+        '$name: no confirmation from the server, the change will sync when the network returns',
+        '$name: сервер растамады, желі пайда болғанда сақталады'), error: true);
+  } catch (_) {
+    _say(tr('$name: не удалось изменить', '$name: could not change', '$name: өзгерту мүмкін болмады'), error: true);
+  }
+}

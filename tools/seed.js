@@ -5,9 +5,9 @@ const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const key = require("./serviceAccountKey.json");
 
-const OWNER_UID = "OWylToof0Oa0TjcjqtJ79eFoKkt1"; // Authentication -> Users -> User UID
-const OWNER_EMAIL = "aigerim@aqualeaf.test";
-const GH = "gh1"; // greenhouse id
+const OWNER_UID = process.env.OWNER_UID || "OWylToof0Oa0TjcjqtJ79eFoKkt1"; // Authentication -> Users -> User UID
+const OWNER_EMAIL = process.env.OWNER_EMAIL || "aigerim@aqualeaf.test";
+const GH = process.env.GH || "gh1"; // greenhouse id
 
 initializeApp({ credential: cert(key) });
 const db = getFirestore();
@@ -64,9 +64,9 @@ async function main() {
   const batch = db.batch();
 
   // greenhouse + user
-  batch.set(gh, { name: "Aigerim's greenhouse", location: "Atyrau", ownerUid: OWNER_UID });
+  batch.set(gh, { name: process.env.GH_NAME || "Aigerim's greenhouse", location: "Atyrau", ownerUid: OWNER_UID });
   batch.set(db.collection("users").doc(OWNER_UID), {
-    displayName: "Aigerim",
+    displayName: process.env.OWNER_NAME || "Aigerim",
     email: OWNER_EMAIL,
     greenhouseId: GH,
     language: "ru",
@@ -82,6 +82,7 @@ async function main() {
     poolPh: 7.4,
     poolChlorine: 1.2,
     poolWaterTemp: 27,
+    ...(GH === 'gh1' ? {} : { airTemp: 19, airHumidity: 55, soilMoisture: 51, lightLux: 380 }),
     updatedAt: ts(now),
   });
 
