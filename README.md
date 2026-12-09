@@ -20,14 +20,14 @@ AquaLeaf monitors and auto-corrects pool water quality and humidity balance, on 
 
 | # | Module | Where in the app |
 |---|--------|------------------|
-| M1 | Authentication | Login screen, profile, "forgot password"; each user sees only their own greenhouse |
-| M2 | Dashboard | Home: air temperature, humidity, soil moisture, light level |
-| M3 | Remote control | Control: irrigation, ventilation, heating (+ pool heater), on/off |
-| M4 | Operating modes | Manual/auto per device; e.g. "soil moisture < 30% -> water for 2 min" |
-| M5 | Notifications | Alerts screen: in-app alert when a parameter leaves its allowed range |
+| M1 | Authentication | Login by short login + password, profile, "forgot password"; Security Rules: each user sees only their own greenhouse |
+| M2 | Dashboard | Home: air temperature, humidity, soil moisture, light level; live updates, "updated HH:mm:ss" |
+| M3 | Remote control | Control: irrigation, ventilation, heating (+ pool heater), on/off with confirmation |
+| M4 | Operating modes | Manual/auto switch per device in the UI. *Planned:* automatic rule "soil moisture < 30% -> water" |
+| M5 | Notifications | Alerts screen reads alerts from Firestore. *Planned:* automatic creation when a value leaves its range |
 | M6 | History and charts | History: Day / Week / Month charts (28 days of data) |
 | M7 | Settings | Thresholds, watering schedule, tariffs, language |
-| M8 | Failure handling | "No connection" state, no crash, recovers automatically |
+| M8 | Failure handling | "No connection" state in the UI, no crash; commands time out after 5 s with a message. *Planned:* automatic detection |
 
 ## App navigation
 
@@ -72,6 +72,8 @@ node simulate.js --demo      # live readings for the demo
 
 - Week 1 (project charter): [docs/Week_1.pdf](docs/Week_1.pdf)
 - Week 2 (stack, architecture, data structure): [docs/Week_2.pdf](docs/Week_2.pdf)
+- Week 3 (data layer, simulator, 28 days of history): [docs/Week_3.pdf](docs/Week_3.pdf), tests: [docs/Week3_test_checklist.md](docs/Week3_test_checklist.md)
+- Week 4 (login, live dashboard, device control): [docs/Week_4.pdf](docs/Week_4.pdf), tests: [docs/Week4_test_checklist.md](docs/Week4_test_checklist.md)
 - **Figma prototype:** https://www.figma.com/proto/DNUMj09d0i7j06rlAEUOLO/AquaLeaf?node-id=1-21&p=f&t=Zc3V8t6r509EwysB-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A413
 
 ## Credits
@@ -80,4 +82,5 @@ Photos in the app are from Unsplash/Pexels (free licence).
 
 ## Status
 
-Week 3: app skeleton with live Firebase data - tested on web; app works also on android, live data will be tested soon.
+Week 4 (final): login with per-user access (Security Rules), live dashboard, device control with confirmation, live resource costs. Tested on web and on a real Android phone.
+
