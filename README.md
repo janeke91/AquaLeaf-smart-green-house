@@ -14,7 +14,7 @@ Our target user is a family or hobby grower with a small greenhouse that has a p
 
 AquaLeaf monitors and auto-corrects pool water quality and humidity balance, on top of the standard greenhouse automation - the pool is part of the greenhouse, not a separate system.
 
-**Direction (track): Resource savings.** The **Resources** tab shows water and energy used, what was spent since the 1st of the month (updated with every hourly reading), an estimate for the month in tenge with editable tariffs, and the savings compared with manual mode. An AI assistant that suggests when to water and how to save is planned (shown as "soon").
+**Direction (track): Resource savings.** The **Resources** tab shows water and energy used, what was spent since the 1st of the month (updated with every hourly reading), an estimate for the month in tenge with editable tariffs, and the savings compared with manual mode. An AI assistant that suggests when to water and how to save was planned.
 
 ## Core features (required)
 
