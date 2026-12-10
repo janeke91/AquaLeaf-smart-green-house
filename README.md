@@ -59,6 +59,10 @@ node seed.js                 # test data
 node simulate.js --demo      # live readings for the demo
 ```
 
+## Download
+
+[Download the Android APK](https://github.com/janeke91/AquaLeaf-smart-green-house/raw/main/release/AquaLeaf.apk)
+
 ## Team
 
 | Member | Role |
