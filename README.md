@@ -1,5 +1,7 @@
 # AquaLeaf
 
+**[⬇ Download the Android APK](https://github.com/janeke91/AquaLeaf-smart-green-house/raw/main/release/AquaLeaf.apk)**
+
 **AquaLeaf** helps home greenhouse-and-pool owners automate climate, watering and pool safety, and shows how much water and energy the automation saves - all in one mobile app (Flutter + Firebase).
 
 ## The problem
@@ -58,10 +60,6 @@ cd tools && npm install
 node seed.js                 # test data
 node simulate.js --demo      # live readings for the demo
 ```
-
-## Download
-
-[Download the Android APK](https://github.com/janeke91/AquaLeaf-smart-green-house/raw/main/release/AquaLeaf.apk)
 
 ## Team
 
